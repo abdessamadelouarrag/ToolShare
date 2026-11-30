@@ -3,9 +3,12 @@ FROM node:24-alpine
 WORKDIR /usr/src/app
 
 COPY package*.json ./
-RUN npm ci && npm cache clean --force
+RUN npm ci --omit=dev && npm cache clean --force
 
-COPY --chown=node:node . .
+COPY --chown=node:node server.js ./
+COPY --chown=node:node src ./src
+
+ENV NODE_ENV=production
 
 USER node
 
