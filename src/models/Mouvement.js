@@ -7,6 +7,7 @@ const mouvementSchema = new mongoose.Schema({
   type: { type: String, enum: TYPES_MOUVEMENT, required: true },
   effectuePar: { type: mongoose.Schema.Types.ObjectId, ref: 'Utilisateur', required: true },
   date: { type: Date, default: Date.now, required: true },
+  commentaire: { type: String, trim: true, maxlength: 2000, default: '' },
   etat: {
     type: String,
     enum: ETATS_MATERIEL,

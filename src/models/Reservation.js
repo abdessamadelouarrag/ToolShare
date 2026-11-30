@@ -52,6 +52,7 @@ const reservationSchema = new mongoose.Schema({
     default: null,
     required() { return this.statut === 'TERMINEE'; },
   },
+  commentaireRetour: { type: String, trim: true, maxlength: 2000, default: '' },
 }, { timestamps: true, toJSON: { virtuals: true }, toObject: { virtuals: true } });
 
 // Use document.save() so the derived end date and document validation run.
