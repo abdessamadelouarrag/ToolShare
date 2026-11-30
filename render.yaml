@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: toolshare-backend
+    runtime: docker
+    plan: free
+    branch: main
+    dockerfilePath: ./dockerfile
+    dockerContext: .
+    autoDeployTrigger: checksPass
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: '10000'
+      - key: JWT_SECRET
+        generateValue: true
+      # MongoDB Atlas or another reachable MongoDB replica set.
+      - key: MONGO_URI
+        sync: false
+      # Exact HTTPS frontend origin, without a path or trailing slash.
+      - key: CORS_ORIGINS
+        sync: false
